@@ -25,7 +25,11 @@ function receive(snap){
 }
 const draw=render;
 render=()=>{draw();if(view[0]!='home')return;
- m.insertAdjacentHTML('beforeend',user?'<p>☁️ Sincronizado con la familia</p>':'<div class="c" style="display:block"><b>☁️ Conectar este móvil</b><input id="mail" type="email" placeholder="Correo de la familia"><input id="pass" type="password" placeholder="Contraseña"><button class="on" id="login">Conectar</button></div>')};
-document.addEventListener('click',e=>{if(e.target.id=='login')firebase.auth().signInWithEmailAndPassword(document.getElementById('mail').value.trim(),document.getElementById('pass').value).catch(()=>{msg='No se ha podido conectar. Revisa correo y contraseña';render()})});
-firebase.auth().onAuthStateChanged(u=>{user=u;ref.off();ready=false;if(u)ref.on('value',receive,()=>{msg='Sin permiso: revisa las reglas de Firebase';render()});render()});
+ m.insertAdjacentHTML('beforeend',user?'<p style="text-align:center;opacity:.8">☁️ Sincronizado con la familia</p>':'<p style="text-align:center;opacity:.8">☁️ Conectando con la nube...</p>')};
+firebase.auth().onAuthStateChanged(u=>{
+ user=u;ref.off();ready=false;
+ if(u)ref.on('value',receive,()=>{msg='Sin permiso: revisa las reglas de Firebase';render()});
+ else firebase.auth().signInAnonymously().catch(()=>{msg='Error al conectar con Firebase';render()});
+ render();
+});
 })();
