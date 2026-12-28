@@ -1,0 +1,211 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cazaestrellas</title><link rel="icon" href="icon-192.png?v=7"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1B2350">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:480px;min-height:100vh;padding:14px 16px 32px;background:linear-gradient(170deg,#171C45,#2D2A6E 55%,#4B3B8F) fixed;color:#fff;font:500 17px 'Baloo 2',system-ui,sans-serif}
+h1{margin:6px 0;font-size:30px;line-height:1.15}h3{margin:20px 0 6px}
+button,input{font:700 17px 'Baloo 2',system-ui,sans-serif;min-height:48px;border:0;border-radius:16px;padding:8px 16px;background:#fff;color:#1B2350}
+button{cursor:pointer;box-shadow:0 4px 0 #0003;transition:transform .1s}button:active{transform:translateY(3px);box-shadow:none}
+input{width:100%;margin:5px 0;border:2px solid #6B6FA8;background:#F1F2FC}
+.w{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0;text-align:left}
+.on{background:linear-gradient(135deg,#FFE27A,#FFB21E)}.ok{background:#8CE6A5}
+.p{--a:#FF6FA5;--b:#FF9A6B}.s{--a:#1FB6C9;--b:#3D6BE5}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));border-radius:28px;padding:18px;margin:12px 0;box-shadow:0 10px 24px #0004}
+.kid{display:block;width:100%;text-align:left;color:#fff;font-size:18px;min-height:140px}
+.top{display:flex;align-items:center;gap:14px}.av{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:36px}
+.big{font-size:38px;font-weight:800;line-height:1;margin-left:auto;text-shadow:0 3px 0 #0003}
+.bar{height:14px;border-radius:9px;background:#0004;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:#FFD43B}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{min-height:146px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:19px}
+.ico{font-size:46px;line-height:1.2}small{font-size:14px;font-weight:500;opacity:.75}
+.row{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;text-align:left;min-height:68px}.row .ico{font-size:30px}.row .t{flex:1;line-height:1.2}
+.c{background:#fff;color:#1B2350;border-radius:20px;padding:14px;margin:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}.c .t{flex:1}
+.cell{display:flex;flex-direction:column;gap:8px}.cell .tile{flex:1;width:100%}.say{background:#ffffff2e;color:#fff}
+.av{animation:float 2.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px) rotate(6deg)}}
+.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;width:1px;min-height:0}.pick span{display:grid;place-items:center;height:48px;border-radius:12px;background:#ffffff22;font-size:26px}.pick input:checked+span{background:#FFD43B}.pick input:focus-visible+span{outline:3px solid #fff}
+details.icpick{margin:8px 0}details.icpick summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:#ffffff22;font-weight:700;list-style:none}details.icpick summary::-webkit-details-marker{display:none}details.icpick[open] summary{margin-bottom:8px;background:#ffffff33}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;line-height:1.15;padding:6px 2px}td{text-align:center;width:30px;padding:4px 0}tr{border-bottom:1px solid #ddd}
+.brand{text-align:center;margin-bottom:18px}.brand img{width:160px;max-width:45%;display:block;margin:0 auto -6px;filter:drop-shadow(0 12px 18px #0006)}.brand h1{margin:0;font-size:40px;font-weight:800;color:#FFD43B;text-shadow:0 4px 0 #B86A0C,0 10px 20px #0007}.brand p{margin:8px 0 0;opacity:.85}
+.ver{background:#ffffff1f;color:#fff;font-size:15px}
+#about{position:fixed;inset:0;z-index:20;background:#0b0d2ae6;display:grid;place-items:center;padding:20px;overflow:hidden;animation:fade .3s}
+#about>i{position:absolute;top:-30px;color:#FFD43B;font-style:normal;animation:fall linear infinite}
+.frame{position:relative;width:100%;max-width:340px;padding:4px;border-radius:32px;overflow:hidden;animation:zoom .6s cubic-bezier(.2,1.6,.4,1)}
+.frame::before{content:'';position:absolute;inset:-60%;background:conic-gradient(#FFD43B,#FF6FA5,#6A4BC4,#1FB6C9,#FFD43B);animation:spin 4s linear infinite}
+.card{position:relative;background:#1f2257;border-radius:29px;padding:22px;text-align:center}.card img{width:130px;animation:float 2.5s ease-in-out infinite}
+.card h2{margin:4px 0;font-size:32px;color:#FFD43B}.chip{background:#ffffff22;border-radius:20px;padding:4px 14px;font-size:14px}.card p{margin:18px 0 0;opacity:.8}
+.author{display:block;font-size:34px;font-weight:800;background:linear-gradient(90deg,#FFD43B,#FF6FA5,#7DE3F4,#FFD43B) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.card small{display:block;margin:10px 0 16px}
+@keyframes fade{from{opacity:0}}@keyframes zoom{from{transform:scale(.3) rotate(-10deg);opacity:0}}@keyframes spin{to{transform:rotate(1turn)}}@keyframes shine{to{background-position:200%}}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#about *,#about .frame::before{animation:none!important}#about>i{display:none}}
+.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.07) rotate(-2deg)}}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;background:#FFD43B;color:#1B2350;border-radius:16px;padding:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.pop,.av{animation:none}}
+</style></head><body><main id="m"></main><script>
+const KEY='estrellas-v1',KIDS={p:'Paula',s:'Sebas'};
+const mk=a=>a.map((n,i)=>({id:'t'+i,n})),pz=a=>a.map(([n,c],i)=>({id:'r'+i,n,c}));
+let D={pin:'',log:{},spent:[],
+tasks:{p:mk(['🧸 Juguetes','🥿 Peúcos','🍽️ Mi plato','🛏️ La cama','🪥 Dientes','👕 Vestirme','🧺 Ropa sucia','📚 Mis cuentos']),
+s:mk(['Hacer la cama','Lavavajillas','Recoger la mesa','Deberes','Zapatillas en casa','Poner la mesa','Ordenar la habitación','Sacar la basura','Limpiar la cocina'])},
+prizes:{p:pz([['Cuento extra',6],['Helado especial',10],['Elegir la peli',20],['Tarde de manualidades',30],['Parque de bolas',50]]),
+s:pz([['Postre favorito',80],['Elegir la cena',90],['Acostarse tarde',100],['Ir al cine',150],['Bono de 10 €',200]])}};
+try{D=JSON.parse(localStorage.getItem(KEY))||D}catch(e){}
+const PAULA=[['t0','🧸 Recoger mis juguetes'],['t1','🥿 Ponerme los peúcos'],['t2','🍽️ Comerme mi comida'],['t4','🪥 Lavarme los dientes'],['t5','👕 Vestirme con ayuda'],['t6','🧺 Echar la ropa al cesto'],['n0','🧼 Lavarme las manos'],['n1','👟 Guardar mis zapatos'],['n2','🧻 Poner las servilletas'],['n3','🌙 Dormir en mi cama']].map(([id,n])=>({id,n}));
+if(!D.v2){D.tasks.p=PAULA.concat(D.tasks.p.filter(t=>t.id[0]=='u'));for(const x in D.log)if(D.log[x]=='p'&&/^p\|t[37]\|/.test(x))delete D.log[x];D.v2=1}
+let view=['home'],parent=false,msg='';
+let onSave=()=>{};
+const save=()=>{onSave();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){msg='No se puede guardar en este navegador'}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const num=s=>{const [y,m,d]=s.split('-');return Date.UTC(y,m-1,d)/864e5};
+/* racha: días seguidos aprobados; 1 fallo perdonado cada 7 días; +2 cada 5 */
+function streak(k,id){
+ const ds=Object.keys(D.log).filter(x=>x.startsWith(k+'|'+id+'|')&&D.log[x]=='a').map(x=>num(x.split('|')[2])).sort((a,b)=>a-b);
+ let n=0,last=null,joker=-99,stars=0;
+ for(const d of ds){
+  const gap=last===null?99:d-last;
+  if(gap==1)n++;else if(gap==2&&d-joker>=7){joker=d;n++}else n=1;
+  stars+=n%5?1:3;last=d;
+ }
+ const gap=last===null?99:num(day())-last;
+ return{stars,n:gap<=1||(gap==2&&num(day())-joker>=7)?n:0};
+}
+function balance(k){
+ const ids=new Set(Object.keys(D.log).filter(x=>x[0]==k).map(x=>x.split('|')[1]));
+ let t=0;ids.forEach(i=>t+=streak(k,i).stars);
+ return t-D.spent.filter(x=>x.k==k).reduce((a,x)=>a+x.c,0);
+}
+const b=(t,a,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
+for(const r of D.prizes.s)if(r.n.startsWith('Invitar a un amigo'))r.n='Bono de 10 €';
+const HOW={'juguetes':'Mete cada juguete en su caja','peúcos':'Siéntate y ponte uno en cada pie','comida':'Siéntate bien y come con tu cuchara','dientes':'Cepilla arriba y abajo, y enjuaga','Vestirme':'Primero la ropa interior y luego lo demás','ropa al cesto':'Lleva la ropa sucia al cesto','manos':'Agua, jabón, frota y seca','zapatos':'Ponlos juntos en su sitio','servilletas':'Una para cada persona','mi cama':'Toda la noche en tu cama','la cama':'Estira sábana y edredón, y coloca la almohada','Lavavajillas':'Vacía lo limpio y mete lo sucio','Recoger la mesa':'Lleva todo a la cocina y pasa la bayeta','Deberes':'Termina todo y prepara la mochila','Zapatillas':'Nada de ir descalzo ni con zapatos de calle','Poner la mesa':'Platos, vasos, cubiertos y agua','Ordenar':'Suelo despejado, escritorio y ropa en su sitio','basura':'Cierra la bolsa, bájala y pon una nueva','cocina':'Limpia encimera y fregadero'};
+const how=n=>HOW[Object.keys(HOW).find(k=>n.includes(k))]||'';
+const PET={p:[[0,'🥚'],[5,'🐣'],[20,'🐥'],[50,'🦄'],[100,'🌈']],s:[[0,'🥚'],[25,'🦎'],[80,'🐊'],[200,'🐉'],[400,'👑']]};
+function pet(k){const t=balance(k)+D.spent.filter(x=>x.k==k).reduce((a,x)=>a+x.c,0),l=PET[k],i=l.filter(x=>t>=x[0]).length;return{face:l[i-1][1],text:l[i]?`Tu mascota evoluciona en ${l[i][0]-t} ★`:'¡Mascota al máximo nivel!'}}
+function party(){if(!document.body||!document.body.animate)return;for(let i=0;i<28;i++){const e=document.createElement('span');e.textContent=['⭐','🎉','✨','🎈'][i%4];e.style.cssText=`position:fixed;top:-30px;left:${Math.random()*95}vw;font-size:24px;pointer-events:none`;document.body.append(e);e.animate([{transform:'none'},{transform:`translateY(105vh) rotate(${Math.random()*720}deg)`}],{duration:1200+Math.random()*900}).onfinish=()=>e.remove()}}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;speechSynthesis.speak(u)}
+if(!D.v3){D.prizes.s=[{id:'n20',n:'🎟️ Vale para saltarse una tarea',c:20},{id:'n50',n:'🎮 30 minutos extra de videojuegos',c:50},...D.prizes.s];D.v3=1}
+for(const r of D.prizes.s)if(r.n.includes('Elegir la música'))r.n='🎟️ Vale para saltarse una tarea';
+const PICK={tasks:'🛏️ 🧸 🥿 👟 👕 🧺 🪥 🧼 🛁 🍽️ 🍴 🧽 🧹 🗑️ 🍳 📚 ✏️ 🎒 🐶 🐱 🪴 🌙 🛒 ⭐',prizes:'🍿 🎬 🍦 🍰 🍕 🍔 🍫 🎮 📱 🌙 🎟️ 💶 🎁 🎈 🎨 📖 🚲 ⚽ 🏊 🎢 🦁 👕 🤝 🏆'};
+const picker=(type,c)=>`<details class="icpick"><summary>😀 Elige un icono ▾</summary><div class="pick" role="radiogroup" aria-label="Icono">${PICK[type].split(' ').map(i=>`<label><input type="radio" name="ic-${type}-${c}" value="${i}"><span>${i}</span></label>`).join('')}</div></details>`;
+const FACE={p:'🦄',s:'🎮'},ICO={'cama':'🛏️','Lavavajillas':'🍽️','Recoger la mesa':'🧽','Deberes':'📚','Zapatillas':'🥿','Poner la mesa':'🍴','Ordenar':'🧹','basura':'🗑️','cocina':'🍳','Cuento':'📖','Helado':'🍦','peli':'🎬','manualidades':'🎨','bolas':'🎈','Postre':'🍰','cena':'🍕','Acostarse':'🌙','cine':'🍿','Bono':'💶'};
+function split(n){const m=n.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);if(m)return[m[1],m[2]];const k=Object.keys(ICO).find(k=>n.includes(k));return[k?ICO[k]:'⭐',n]}
+const bar=(v,max)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,v/max*100))}%"></i></div>`;
+function hero(k,tag='div',act=''){
+ const bal=balance(k),all=D.tasks[k],done=all.filter(t=>D.log[k+'|'+t.id+'|'+day()]).length;
+ const next=[...D.prizes[k]].sort((a,b)=>a.c-b.c).find(r=>r.c>bal);
+ return`<${tag} class="hero ${k}${tag=='button'?' kid':''}" ${act?`data-a="${act}"`:''}><div class="top"><span class="av">${pet(k).face}</span><span><b style="font-size:26px">${KIDS[k]}</b><br>Hoy ${done} de ${all.length}</span><span class="big">${bal} ★</span></div>${bar(done,all.length||1)}<div style="margin-top:8px">${pet(k).text}</div>${next?`<div style="margin-top:10px">Próximo: ${esc(next.n)} · faltan ${next.c-bal} ★</div>${bar(bal,next.c)}`:''}</${tag}>`;
+}
+let tapped='',tasksOpen=false;
+let mine='';try{mine=localStorage.getItem('cazaestrellas-movil')||''}catch(e){}
+if(mine=='parent')parent=true;
+function render(){
+ let [v,k]=view;const own=v=='home'&&KIDS[mine];if(own){v='kid';k=mine}
+ let h=v=='home'||own?'':b('← Inicio','home');
+ if(v=='home'){h+='<header class="brand"><img src="logo.png?v=8" alt=""><h1>Cazaestrellas</h1><p>¡A por las estrellas de hoy!</p></header>';for(const i in KIDS)h+=hero(i,'button','kid:'+i);h+=b('ℹ️ ¿Cómo funciona?','info','w')+b('🔒 Zona de padres','parents','w')+'<div style="text-align:center;margin-top:18px">'+b('✨ Versión 27.01','about','ver')+'</div>'}
+ if(v=='info'){h+='<h1>ℹ️ ¿Cómo funciona?</h1>'+[
+  ['✅ Las tareas','Toca una tarea cuando la acabes. Queda «Por validar» hasta que un padre la apruebe.'],
+  ['⭐ Puntos','Cada tarea aprobada da 1 estrella.'],
+  ['🔥 Rachas','Cada tarea tiene su racha. Cada 5 días seguidos ganas 2 estrellas extra (ese día son 3).'],
+  ['🛟 Comodín','En cada racha se perdona un día suelto, como mucho uno cada 7 días. Dos días seguidos sin hacerla y vuelve a empezar.'],
+  ['📅 Cada día','Las tareas hay que marcarlas el mismo día.'],
+  ['🎁 Premios','Cuando tengas suficientes estrellas, pide a un padre que canjee el premio. Las estrellas se gastan.'],
+  ['🥚 Mascota','Evoluciona con todas las estrellas que ganas. Gastarlas no la hace retroceder.'],
+  ['🔒 Padres','Con el PIN se aprueban tareas, se canjean premios y se editan las listas.']
+ ].map(([t,d])=>`<div class="c" style="display:block"><b style="font-size:20px">${t}</b><br>${d}</div>`).join('')}
+ if(v=='week'){
+  const off=+view[2],mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7+off*7);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d}),short=d=>d.getDate()+'/'+(d.getMonth()+1);
+  let total=0;const rows=D.tasks[k].map(t=>{const[i,name]=split(t.n);return`<tr><th>${i} ${esc(name)}</th>${days.map(d=>{const x=day(d),st=D.log[k+'|'+t.id+'|'+x];if(st=='a')total++;return`<td>${st=='a'?'✅':st?'⏳':x<day()?'▫️':''}</td>`}).join('')}</tr>`}).join('');
+  h+=`<h1>📅 Semana de ${KIDS[k]}</h1><p>Del ${short(days[0])} al ${short(days[6])} · <b>${total}</b> tareas aprobadas</p><div class="c" style="display:block;padding:8px;overflow-x:auto"><table><tr><th></th>${[...'LMXJVSD'].map((l,i)=>`<td><b>${l}</b><br><small>${days[i].getDate()}</small></td>`).join('')}</tr>${rows}</table></div><p>✅ aprobada · ⏳ por validar · ▫️ sin marcar</p>${b('‹ Semana anterior',`week:${k}:${off-1}`)} ${off<0?b('Siguiente ›',`week:${k}:${off+1}`):''}`;
+ }
+ if(v=='kid'){
+  const done=D.tasks[k].filter(t=>D.log[k+'|'+t.id+'|'+day()]).length,tot=D.tasks[k].length;
+  h+=hero(k)
+   +b('🎁 Ver mis premios','prizes:'+k,'w on')
+   +b('📅 Mi semana','week:'+k+':0','w')
+   +b(`<span>📋 Mis tareas <small>(${done}/${tot})</small></span><span style="margin-left:auto">${tasksOpen?'▴':'▾'}</span>`,'toggleTasks','w');
+  if(tasksOpen){
+   h+=`<div class="${k=='p'?'g':''}">`;
+   for(const t of D.tasks[k]){const s=D.log[k+'|'+t.id+'|'+day()],n=streak(k,t.id).n,[i,name]=split(t.n);
+    const st=s=='a'?'✅ ¡Conseguida!':s?'⏳ Por validar':'Tocar al acabar',fire=n>1?` · 🔥 ${n}`:'';
+    h+=`${k=='p'?'<div class="cell">':''}<button class="${k=='p'?'tile':'row'} ${s=='a'?'ok':s?'on':''} ${tapped==t.id?'pop':''}" data-a="mark:${k}:${t.id}"><span class="ico">${i}</span><span class="t">${esc(name)}${k=='p'?'':`<br><small>${how(t.n)}<br>${st}${fire}</small>`}</span>${k=='p'?`<small>${st}${fire}</small>`:`<span class="ico">${s?'★':'☆'}</span>`}</button>${k=='p'?`<button class="say" data-a="say:p:${t.id}">🔊 ¿Cómo?</button></div>`:''}`}
+   h+='</div>';
+  }
+  tapped='';
+ }
+ if(v=='prizes'){const bal=balance(k);h+=hero(k)+'<h1>🎁 Premios</h1>';
+  for(const r of D.prizes[k]){const [i,name]=split(r.n);h+=`<div class="c ${k}"><span class="ico">${i}</span><span class="t"><b>${esc(name)}</b><br><small>${r.c} ★${bal<r.c?` · faltan ${r.c-bal}`:''}</small>${bar(bal,r.c)}</span>${bal>=r.c?b('Canjear','buy:'+k+':'+r.id,'on'):'🔒'}</div>`}}
+ if(v=='pin')h+=`<div class="c" style="display:block;text-align:center"><div class="ico">🔐</div><h1>${D.pin?'PIN de padres':'Crea un PIN de padres'}</h1><input id="pin" type="password" inputmode="numeric" placeholder="PIN (mínimo 4 cifras)">${D.pin?'':'<input id="rec" placeholder="Palabra secreta para recuperarlo">'}${b('Entrar','pin','on')}${D.pin&&D.rec?' '+b('He olvidado el PIN','forgot'):''}</div>`;
+ if(v=='forgot')h+=`<div class="c" style="display:block;text-align:center"><h1>Recuperar PIN</h1><input id="word" type="password" placeholder="Palabra secreta">${b('Comprobar','rec','on')}</div>`;
+ if(v=='admin'){
+  const q=Object.keys(D.log).filter(x=>D.log[x]=='p').sort();h+=`<h1>Por validar (${q.length})</h1>`;
+  if(!q.length)h+='<div class="c">🎉 Todo al día</div>';
+  for(const x of q){const [c,id,d]=x.split('|'),t=D.tasks[c].find(t=>t.id==id),[i,name]=split(t?t.n:'(borrada)');
+   h+=`<div class="c"><span class="ico">${i}</span><span class="t"><b>${esc(name)}</b><br><small>${KIDS[c]} · ${d}</small></span>${b('✓','yes:'+x,'ok')}${b('✗','no:'+x)}</div>`}
+  h+='<details class="c" style="display:block"><summary><b>❓ Guía para padres</b></summary>'+[
+  ['Aprobar','✓ da la estrella. ✗ quita la marca y la tarea se puede volver a marcar ese día.'],
+  ['Canjear un premio','Entra aquí con el PIN, pulsa «Canjear premios de…» abajo y elige. Las estrellas se descuentan.'],
+  ['Añadir','En «Editar tareas y premios»: toca un icono, escribe el nombre (y las estrellas si es un premio) y pulsa «Añadir».'],
+  ['Iconos propios','También puedes poner un emoji del teclado al principio del nombre.'],
+  ['Cambiar un precio o nombre','Borra el elemento y créalo de nuevo. Si es una tarea, su racha empieza de cero; las estrellas ganadas se quedan.'],
+  ['PIN','Usa «Cambiar PIN y palabra secreta». Si lo olvidas: «He olvidado el PIN» y la palabra secreta.'],
+  ['Importante','Sin conectar a Firebase, los datos solo están en este dispositivo. Conectado, se comparten entre los móviles de la familia.']
+ ].map(([t,d])=>`<p><b>${t}:</b> ${d}</p>`).join('')+'</details>';
+  h+='<div class="c" style="display:block"><b>📱 Este móvil es de:</b><p>'+[['','Familia'],['parent','Padres'],...Object.entries(KIDS)].map(([i,n])=>b(n,'device:'+i,mine==i?'on':'')).join(' ')+'</p></div>';
+  h+=b('✏️ Editar tareas y premios','edit','w on')+b('🔑 Cambiar PIN y palabra secreta','newpin','w');
+ }
+ if(v=='edit'){h+='<h1>Editar</h1>';
+  for(const c in KIDS)for(const [type,label] of [['tasks','Tareas'],['prizes','Premios']]){
+   h+=`<h3>${label} de ${KIDS[c]}</h3>`;
+   for(const i of D[type][c])h+=`<div class="c"><span class="t">${esc(i.n)}${i.c?` · ${i.c} ★`:''}</span>${b('Borrar',`del:${type}:${c}:${i.id}`)}</div>`;
+   h+=`${picker(type,c)}<input id="n-${type}-${c}" placeholder="Nombre">${type=='prizes'?`<input id="c-${c}" type="number" min="1" placeholder="Estrellas">`:''}${b('Añadir',`add:${type}:${c}`,'w on')}`}}
+ if(own)h+=b('ℹ️ ¿Cómo funciona?','info','w')+b('🔒 Zona de padres','parents','w')+'<div style="text-align:center;margin-top:18px">'+b('✨ Versión 27.01','about','ver')+'</div>';
+ m.innerHTML=h+(msg?`<p class="toast" role="status"><b>${msg}</b></p>`:'');msg='';
+}
+function about(){
+ if(document.getElementById('about'))return;
+ const o=document.createElement('div');o.id='about';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Acerca de Cazaestrellas');
+ const stars=[...Array(26)].map(()=>`<i style="left:${Math.random()*100}%;animation-delay:${-Math.random()*4}s;animation-duration:${2.5+Math.random()*3}s;font-size:${10+Math.random()*20}px">★</i>`).join('');
+ o.innerHTML=stars+`<div class="frame"><div class="card"><img src="logo.png?v=8" alt=""><h2>Cazaestrellas</h2><span class="chip">Versión 27.01</span><p>Diseñado y desarrollado por</p><b class="author">David Masonis</b><small>© 2026 David Masonis · Todos los derechos reservados.</small><button class="on">¡Genial!</button></div></div>`;
+ const close=()=>o.remove();
+ o.onclick=e=>{if(e.target===o||e.target.tagName=='BUTTON')close()};
+ o.onkeydown=e=>{if(e.key=='Escape')close()};
+ document.body.append(o);o.querySelector('button').focus();party();
+}
+const val=id=>document.getElementById(id).value.trim();
+m.onclick=e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const [a,x,y,z]=el.dataset.a.split(':');
+ if(a=='home'){view=['home'];parent=(mine=='parent');tasksOpen=false}
+ if(a=='kid'||a=='prizes'){view=[a,x];if(a=='kid')tasksOpen=false}
+ if(a=='toggleTasks'){tasksOpen=!tasksOpen;render();return}
+ if(a=='device'){mine=x;parent=(x=='parent');try{localStorage.setItem('cazaestrellas-movil',x)}catch(e){}msg=x=='parent'?'Este móvil es de Padres (sin pedir PIN)':x?'Este móvil es de '+KIDS[x]:'Este móvil muestra a los dos'}
+ if(a=='about'){about();return}
+ if(a=='info')view=['info'];
+ if(a=='week')view=[a,x,y];
+ if(a=='parents')view=parent?['admin']:['pin'];
+ if(a=='pin'){const p=val('pin');if(!D.pin&&p.length>=4&&val('rec')){D.pin=p;D.rec=val('rec').toLowerCase()}
+  if(p&&p===D.pin){parent=true;view=['admin']}else msg=D.pin?'PIN incorrecto':'Pon un PIN de 4 cifras o más y una palabra secreta'}
+ if(a=='say'){const t=D.tasks[x].find(t=>t.id==y),n=split(t.n)[1];say(n+'. '+how(t.n));return}
+ if(a=='forgot')view=['forgot'];
+ if(a=='rec'){if(val('word').toLowerCase()===D.rec){D.pin='';view=['pin'];msg='Crea un PIN nuevo'}else msg='Palabra incorrecta'}
+ if(a=='newpin'){D.pin='';view=['pin']}
+ if(a=='mark'){tapped=y;const key=x+'|'+y+'|'+day();if(!D.log[key])D.log[key]='p';else if(D.log[key]=='p')delete D.log[key]}
+ if(a=='buy'){const r=D.prizes[x].find(r=>r.id==y);
+  if(!parent)msg='Pide a tus padres que entren en Padres y canjéalo desde allí';
+  else if(balance(x)>=r.c){D.spent.push({k:x,n:r.n,c:r.c,d:day()});msg='¡Premio canjeado!'}}
+ if(a=='yes')D.log[x]='a';
+ if(a=='no')delete D.log[x];
+ if(a=='edit')view=['edit'];
+ if(a=='del')D[x][y]=D[x][y].filter(i=>i.id!=z);
+ if(a=='add'){const n=val(`n-${x}-${y}`),c=x=='prizes'?+val('c-'+y):0;
+  if(n&&(x=='tasks'||c>0))D[x][y].push({id:'u'+Date.now(),n:((i,t)=>i?i+' '+split(t)[1]:t)(document.querySelector(`input[name=ic-${x}-${y}]:checked`)?.value,n),...(c&&{c})});else msg='Falta el nombre o las estrellas'}
+ save();render();
+ if(a=='mark'&&D.log[x+'|'+y+'|'+day()]=='p')party();
+ if(view[0]=='admin')for(const i in KIDS)m.insertAdjacentHTML('beforeend',b('Canjear premios de '+KIDS[i],'prizes:'+i,'w'));
+};
+document.addEventListener('visibilitychange',render);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="config.js"></script><script src="sync.js"></script></body></html>
